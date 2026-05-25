@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Comprehensive Exam: Chapters 13-15 & AD-AS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f5ff',
+                            100: '#e1ebff',
+                            200: '#c2d7ff',
+                            300: '#93b9ff',
+                            400: '#5c90ff',
+                            500: '#3366ff',
+                            600: '#254bdb',
+                            700: '#1d3bb3',
+                            800: '#1c3391',
+                            900: '#1b2d75',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- KaTeX for beautiful math formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" defer></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 bg-primary-500 text-white rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-none text-slate-900 dark:text-white">Micro & Macro Comprehensive Exam</h1>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">Chapters 13-15 (Mankiw) & Aggregate Demand/Supply Fluctuations</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <!-- Live Stats Badge -->
+                <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full text-xs font-semibold space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="header-stats" class="text-slate-600 dark:text-slate-300">0% Completed (0/100)</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button id="theme-toggle" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 focus:outline-none" aria-label="Toggle theme">
+                    <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container Layout -->
+    <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 pb-24">
+        
+        <!-- Left Side: Interactive Board (8 columns) -->
+        <section class="lg:col-span-8 flex flex-col space-y-6">
+            
+            <!-- Dashboard Info Bar -->
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap gap-4 items-center justify-between">
+                <!-- Question Filter Tabs -->
+                <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-lg text-xs font-semibold">
+                    <button onclick="filterQuestions('all')" id="tab-all" class="px-3 py-1.5 rounded-md bg-white dark:bg-slate-800 shadow-sm text-primary-600 dark:text-primary-400">All (100)</button>
+                    <button onclick="filterQuestions('unanswered')" id="tab-unanswered" class="px-3 py-1.5 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900">Unanswered</button>
+                    <button onclick="filterQuestions('flagged')" id="tab-flagged" class="px-3 py-1.5 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900">Flagged</button>
+                </div>
+
+                <!-- Timer Display -->
+                <div class="flex items-center space-x-2 text-slate-700 dark:text-slate-200 font-mono text-sm font-semibold bg-red-50 dark:bg-red-950/30 px-3 py-1.5 rounded-lg border border-red-100 dark:border-red-900/50">
+                    <svg class="w-4 h-4 text-red-500 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span id="countdown-timer">120:00</span>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="bg-white dark:bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-md relative min-h-[400px] flex flex-col justify-between transition-all">
+                
+                <!-- Card Header -->
+                <div class="flex items-center justify-between mb-4 border-b border-slate-100 dark:border-slate-700 pb-4">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="bg-primary-100 dark:bg-primary-950 text-primary-700 dark:text-primary-300 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider" id="question-category">Category</span>
+                        <span class="text-sm font-medium text-slate-500" id="question-number-badge">Question 1 of 100</span>
+                    </div>
+                    <!-- Flag Toggle Button -->
+                    <button id="flag-btn" class="flex items-center space-x-1 text-xs font-semibold text-slate-400 hover:text-amber-500 transition-colors">
+                        <svg id="flag-icon" class="w-5 h-5 fill-none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        <span id="flag-text">Flag for Review</span>
+                    </button>
+                </div>
+
+                <!-- Question Text -->
+                <div class="flex-grow space-y-6">
+                    <h2 id="question-text" class="text-lg md:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed animate-fadeIn">
+                        <!-- Loaded Question Text -->
+                    </h2>
+
+                    <!-- Custom Visuals/Tables Placeholder -->
+                    <div id="visual-addition" class="w-full"></div>
+
+                    <!-- Multiple Choice Options -->
+                    <div id="options-container" class="grid grid-cols-1 gap-3 mt-6">
+                        <!-- Loaded Options -->
+                    </div>
+                </div>
+
+                <!-- Explanation / Rationale panel (hidden during test, shown after submission) -->
+                <div id="explanation-panel" class="hidden mt-8 p-5 bg-indigo-50/50 dark:bg-slate-900 rounded-xl border border-indigo-100 dark:border-slate-700 animate-fadeIn space-y-3 text-sm">
+                    <h3 class="font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Comprehensive Rationale & Explanation</span>
+                    </h3>
+                    <p id="explanation-text" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-700 pt-6 mt-8 font-semibold">
+                    <button id="prev-btn" class="flex items-center space-x-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-300 transition-all text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Previous</span>
+                    </button>
+                    
+                    <button id="next-btn" class="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold transition-all text-sm">
+                        <span>Next</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Side: Sidebar Navigation Grid (4 columns) -->
+        <aside class="lg:col-span-4 flex flex-col space-y-6">
+            
+            <!-- Statistics Widget -->
+            <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider">Exam Progress Statistics</h3>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl">
+                        <span class="block text-2xl font-bold text-slate-900 dark:text-white" id="stat-completed">0</span>
+                        <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase">Answered</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl">
+                        <span class="block text-2xl font-bold text-slate-900 dark:text-white" id="stat-remaining">100</span>
+                        <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase">Remaining</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl">
+                        <span class="block text-2xl font-bold text-slate-900 dark:text-white" id="stat-flagged">0</span>
+                        <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase">Flagged</span>
+                    </div>
+                </div>
+
+                <!-- Custom Progress Bar -->
+                <div class="w-full bg-slate-100 dark:bg-slate-900 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-indicator-bar" class="bg-primary-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Grid Panel (1-100) -->
+            <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between flex-grow min-h-[300px]">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-sm text-slate-900 dark:text-white">Question Navigator Map</h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">100 items total</span>
+                    </div>
+
+                    <!-- 10x10 navigation matrix -->
+                    <div id="matrix-grid" class="grid grid-cols-10 gap-1.5 md:gap-2">
+                        <!-- Loaded Javascript items dynamically -->
+                    </div>
+                </div>
+
+                <!-- Action Button Controls -->
+                <div class="border-t border-slate-100 dark:border-slate-700 pt-5 mt-6 space-y-2.5">
+                    <button id="submit-exam-btn" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all shadow-md shadow-emerald-600/15">
+                        Submit Examination
+                    </button>
+                    <button id="reset-exam-btn" class="w-full py-2.5 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-all text-xs">
+                        Reset Exam Board & Timer
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Score Summary Modal (Hidden initially) -->
+    <div id="score-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Modal Center wrapper -->
+        <div class="flex min-h-screen items-center justify-center p-4">
+            <div class="relative bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl border border-slate-200 dark:border-slate-700 text-center animate-bounce-short animate-fadeIn">
+                
+                <!-- Decorative Trophy Icon -->
+                <div class="w-20 h-20 bg-amber-50 dark:bg-amber-950/40 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-5 border-4 border-amber-100 dark:border-amber-900/50">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a2 2 0 10-2 2h2zm0 0h4m-4 0H8m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+
+                <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">Examination Complete!</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Here is your comprehensive scorecard breakdown for Chapters 13-15 and Aggregate Demand/Supply Fluctuations.</p>
+
+                <!-- Big Score Highlight -->
+                <div class="my-6 p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-700">
+                    <div class="text-5xl font-black text-primary-500" id="modal-score-pct">0%</div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1" id="modal-score-raw">Raw Score: 0 out of 100</p>
+                </div>
+
+                <!-- Custom Stats Row -->
+                <div class="grid grid-cols-2 gap-3 mb-6 text-sm font-medium">
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl">
+                        <span class="block text-xs text-slate-500 dark:text-slate-400 mb-0.5">Time Spent</span>
+                        <span class="text-slate-900 dark:text-white font-bold" id="modal-time-spent">00:00</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl">
+                        <span class="block text-xs text-slate-500 dark:text-slate-400 mb-0.5">Performance Rank</span>
+                        <span class="text-slate-900 dark:text-white font-bold" id="modal-perf-rank">Needs Study</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3 font-semibold">
+                    <button id="modal-review-btn" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl transition-all shadow-md">
+                        Review Incorrect Answers & Explanations
+                    </button>
+                    <button id="modal-close-btn" class="w-full py-2 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-all text-xs">
+                        Keep Score and Close View
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert / Custom Modal UI -->
+    <div id="alert-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+        <div class="flex min-h-screen items-center justify-center p-4">
+            <div class="relative bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white" id="alert-title">Title</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2" id="alert-message">Message body...</p>
+                <div class="flex items-center space-x-3 mt-6 font-semibold">
+                    <button id="alert-cancel-btn" class="w-1/2 py-2 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition-all text-xs">Cancel</button>
+                    <button id="alert-confirm-btn" class="w-1/2 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-all text-xs">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Master Exam Database Definition -->
+    <script>
+        const EXAM_DATABASE = [
+            // ==========================================
+            // TOPIC 1: THE COSTS OF PRODUCTION (Ch. 13)
+            // ==========================================
+            {
+                id: 1,
+                category: "The Costs of Production",
+                question: "Consider a microeconomic perspective of industrial organization. Which statement best encapsulates the primary objective of any rational private firm?",
+                options: [
+                    "To minimize its total layout for inputs of production.",
+                    "To maximize its total market share in the industry.",
+                    "To maximize economic profit.",
+                    "To maximize total revenue from sales."
+                ],
+                correctIndex: 2,
+                explanation: "The standard assumption in microeconomics is that firms act with the fundamental objective of maximizing profit, defined as total revenue minus total cost. Market share or revenue optimization are secondary goals that often align with but are subordinate to long-run economic profit maximization."
+            },
+            {
+                id: 2,
+                category: "The Costs of Production",
+                question: "Let total revenue be denoted by $TR$, total costs as $TC$, price as $P$, and quantity of output as $Q$. How is total revenue defined mathematically?",
+                options: [
+                    "$TR = P \\times Q$",
+                    "$TR = P + Q$",
+                    "$TR = \\frac{P}{Q}$",
+                    "$TR = TC + \\text{Profit}$"
+                ],
+                correctIndex: 0,
+                explanation: "Total revenue is defined as the amount a firm receives for the sale of its output, calculated by multiplying the unit price $P$ of the product by the quantity sold $Q$ ($TR = P \\times Q$)."
+            },
+            {
+                id: 3,
+                category: "The Costs of Production",
+                question: "A competitive tech startup sells 2,500 software licenses at a unit price of $P = \\$120$ each. The firm's accountants estimate the market value of the inputs used to produce these licenses is $TC = \\$180,000$. What is the economic profit of this startup?",
+                options: [
+                    "$\\$300,000$",
+                    "$\\$120,000$",
+                    "$\\$180,000$",
+                    "$\\$150,000$"
+                ],
+                correctIndex: 1,
+                explanation: "Total revenue is calculated as $P \\times Q = \\$120 \\times 2,500 = \\$300,000$. Profit is total revenue minus total cost ($TR - TC = \\$300,000 - \\$180,000 = \\$120,000$)."
+            },
+            {
+                id: 4,
+                category: "The Costs of Production",
+                question: "An economist's view of a firm's total costs of production differs from an accountant's view because an economist considers:",
+                options: [
+                    "only the implicit opportunity costs of capital.",
+                    "only the explicit cash outlays of the firm.",
+                    "both implicit and explicit opportunity costs.",
+                    "neither implicit nor explicit opportunity costs."
+                ],
+                correctIndex: 2,
+                explanation: "Economists are interested in analyzing how firms make production and pricing decisions. Therefore, they include both explicit costs (cash outlays) and implicit costs (non-cash opportunity costs, such as the owner's time and financial capital)."
+            },
+            {
+                id: 5,
+                category: "The Costs of Production",
+                question: "If a firm has total revenues of $\\$500,000$, explicit costs of $\\$300,000$, and implicit costs of $\\$150,000$, what is its accounting profit?",
+                options: [
+                    "$\\$50,000$",
+                    "$\\$200,000$",
+                    "$\\$350,000$",
+                    "$\\$150,000$"
+                ],
+                correctIndex: 1,
+                explanation: "Accounting profit is calculated as total revenue minus explicit costs only. Thus, Accounting Profit = $\\$500,000 - \\$300,000 = \\$200,000$."
+            },
+            {
+                id: 6,
+                category: "The Costs of Production",
+                question: "If a firm has total revenues of $\\$500,000$, explicit costs of $\\$300,000$, and implicit costs of $\\$150,000$, what is its economic profit?",
+                options: [
+                    "$\\$150,000$",
+                    "$\\$200,000$",
+                    "$\\$50,000$",
+                    "$\\$350,000$"
+                ],
+                correctIndex: 2,
+                explanation: "Economic profit is calculated as total revenue minus total opportunity cost (both explicit and implicit). Thus, Economic Profit = $\\$500,000 - (\\$300,000 + \\$150,000) = \\$50,000$."
+            },
+            {
+                id: 7,
+                category: "The Costs of Production",
+                question: "Consider a local baker who earns total revenue of $\\$85,000$ per year. She spends $\\$35,000$ on ingredients, electricity, and shop assistant wages. She could instead work at a commercial kitchen earning $\\$40,000$ a year. Which statement is correct?",
+                options: [
+                    "Accounting profit is $\\$50,000$; Economic profit is $\\$10,000$.",
+                    "Accounting profit is $\\$50,000$; Economic profit is $\\$45,000$.",
+                    "Accounting profit is $\\$45,000$; Economic profit is $\\$5,000$.",
+                    "Accounting profit is $\\$35,000$; Economic profit is $\\$10,000$."
+                ],
+                correctIndex: 0,
+                explanation: "Accounting profit is $TR - \\text{explicit costs} = \\$85,000 - \\$35,000 = \\$50,000$. Economic profit is $TR - \\text{explicit costs} - \\text{implicit costs} = \\$85,000 - \\$35,000 - \\$40,000 = \\$10,000$."
+            },
+            {
+                id: 8,
+                category: "The Costs of Production",
+                question: "Why do accounting profits always exceed economic profits when implicit costs exist?",
+                options: [
+                    "Because accountants overestimate revenue.",
+                    "Because accountants do not subtract implicit costs from total revenue.",
+                    "Because economists subtract a normal return to capital that accountants add.",
+                    "Because accountants include tax deductions that economists ignore."
+                ],
+                correctIndex: 1,
+                explanation: "Since economic profit subtracts both explicit and implicit costs, while accounting profit only subtracts explicit costs, accounting profit will always be higher than economic profit by the exact value of the implicit costs."
+            },
+            {
+                id: 9,
+                category: "The Costs of Production",
+                question: "A firm's economic profit is zero. What does this mean for the business owner?",
+                options: [
+                    "The business is losing money in terms of actual cash outlays.",
+                    "The owner is earning exactly what they could have earned in their next-best alternative occupation.",
+                    "The business is not viable and must close immediately.",
+                    "The accountant will report a net loss on the firm's tax return."
+                ],
+                correctIndex: 1,
+                explanation: "An economic profit of zero (normal profit) means that total revenue is exactly equal to the opportunity cost of all inputs, meaning the owner is compensated exactly for the next-best alternative use of their time and capital."
+            },
+            {
+                id: 10,
+                category: "The Costs of Production",
+                question: "Which of the following is considered an explicit cost for a company?",
+                options: [
+                    "The interest foregone on personal savings used to purchase company vehicles.",
+                    "The salary the owner could have earned working for a competitor.",
+                    "The interest payment on a commercial bank loan.",
+                    "The rent the owner could charge if they leased their personal building to someone else."
+                ],
+                correctIndex: 2,
+                explanation: "An explicit cost is an input cost that requires a direct outlay of money. Paying interest on an active bank loan requires an outlay of cash, while the other choices represent forgone opportunities (implicit costs)."
+            },
+            {
+                id: 11,
+                category: "The Costs of Production",
+                question: "An entrepreneur invests $\\$200,000$ of his own money to start a consulting firm. If the interest rate in the financial market is $6\\%$, what is the annual implicit cost of capital for this entrepreneur?",
+                options: [
+                    "$\\$12,000$",
+                    "$\\$200,000$",
+                    "$\\$6,000$",
+                    "$\\$0$"
+                ],
+                correctIndex: 0,
+                explanation: "The annual opportunity cost of investing the entrepreneur's personal capital is the forgone interest that could have been earned at the market rate: $\\$200,000 \\times 0.06 = \\$12,000$."
+            },
+            {
+                id: 12,
+                category: "The Costs of Production",
+                question: "Suppose a business owner uses their own building for their retail store. If the building could be rented to another firm for $\\$3,000$ per month, this $\\$3,000$ is a/an:",
+                options: [
+                    "explicit cost, which will reduce accounting profit.",
+                    "implicit cost, which will reduce accounting profit.",
+                    "implicit cost, which will reduce economic profit.",
+                    "explicit cost, which will reduce economic profit."
+                ],
+                correctIndex: 2,
+                explanation: "Since the building is owned, there is no direct cash outlay for rent. However, using the building represents a forgone opportunity to earn $\\$3,000$ in rent, which is an implicit cost that must be subtracted when calculating economic profit."
+            },
+            {
+                id: 13,
+                category: "The Costs of Production",
+                question: "Which of the following is the best example of an implicit cost of production?",
+                options: [
+                    "Wages paid to warehouse staff.",
+                    "Electricity bills for running the machines.",
+                    "Forgone interest on personal funds invested in the business.",
+                    "The cost of raw materials shipped from overseas."
+                ],
+                correctIndex: 2,
+                explanation: "Forgone interest is an opportunity cost of financial capital that does not require an outlay of money, making it an implicit cost. The other options represent direct cash outflows (explicit costs)."
+            },
+            {
+                id: 14,
+                category: "The Costs of Production",
+                question: "To an economist, total cost of a firm includes:",
+                options: [
+                    "neither explicit nor implicit costs, only fixed overhead costs.",
+                    "all opportunity costs of the inputs used to produce output.",
+                    "only the costs of labor and raw materials.",
+                    "only cash outlays that must be recorded on a balance sheet."
+                ],
+                correctIndex: 1,
+                explanation: "An economist defines total cost as all opportunity costs of producing its output, which includes both explicit and implicit costs."
+            },
+            {
+                id: 15,
+                category: "The Costs of Production",
+                question: "The cost of capital as an opportunity cost is considered by:",
+                options: [
+                    "accountants as an explicit cost, and economists as an implicit cost.",
+                    "economists as an implicit cost, but ignored by accountants.",
+                    "accountants as an implicit cost, but ignored by economists.",
+                    "both economists and accountants as an explicit cost."
+                ],
+                correctIndex: 1,
+                explanation: "The opportunity cost of financial capital invested in a business is an implicit cost. It is included by economists when analyzing business decisions but is ignored by accountants who only track physical monetary flows."
+            },
+            {
+                id: 16,
+                category: "The Costs of Production",
+                question: "Alice runs a customized mug boutique. She pays $\\$8,000$ per year for a kiln and clay, and $\\$12,000$ per year in wages to an assistant. She uses a garage she owns, which she could rent to a neighbor for $\\$2,000$ per year. She left a corporate job where she was paid $\\$45,000$ a year. Her total annual revenue is $\\$75,000$. What is her accounting profit?",
+                options: [
+                    "$\\$55,000$",
+                    "$\\$8,000$",
+                    "$\\$75,000$",
+                    "$\\$67,000$"
+                ],
+                correctIndex: 0,
+                explanation: "Alice's explicit costs are: kiln/clay ($\\$8,000$) + assistant wages ($\\$12,000$) = $\\$20,000$. Accounting profit = Total Revenue - Explicit Costs = $\\$75,000 - \\$20,000 = \\$55,000$."
+            },
+            {
+                id: 17,
+                category: "The Costs of Production",
+                question: "Using Alice's boutique details from the previous question (Revenue = $\\$75,000$, Clay/kiln = $\\$8,000$, Assistant = $\\$12,000$, Rent foregone = $\\$2,000$, Corporate job foregone = $\\$45,000$), what is Alice's economic profit?",
+                options: [
+                    "$\\$8,000$",
+                    "$\\$55,000$",
+                    "$\\$10,000$",
+                    "$-\\$20,000$"
+                ],
+                correctIndex: 0,
+                explanation: "Alice's implicit costs are: rent foregone ($\\$2,000$) + salary foregone ($\\$45,000$) = $\\$47,000$. Total opportunity cost = Explicit ($\\$20,000$) + Implicit ($\\$47,000$) = $\\$67,000$. Economic Profit = $\\$75,000 - \\$67,000 = \\$8,000$."
+            },
+            {
+                id: 18,
+                category: "The Costs of Production",
+                question: "Suppose Bob quits his current job as a computer programmer earning $\\$90,000$ a year to open an artisanal coffee shop. To fund the shop, he withdraws $\\$50,000$ from his savings account which was earning $4\\%$ annual interest. In his first year of business, his total revenue is $\\$150,000$. He pays $\\$40,000$ for rent, $\\$20,000$ for coffee beans, and $\\$15,000$ for staff wages. What are Bob's implicit costs for the first year?",
+                options: [
+                    "$\\$92,000$",
+                    "$\\$90,000$",
+                    "$\\$2,000$",
+                    "$\\$75,000$"
+                ],
+                correctIndex: 0,
+                explanation: "Bob's implicit costs are the opportunity cost of his time ($\\$90,000$ job) + the forgone interest on his savings ($4\\%$ of $\\$50,000 = \\$2,000$) = $\\$92,000$."
+            },
+            {
+                id: 19,
+                category: "The Costs of Production",
+                question: "Refer to Bob's coffee shop scenario in the previous question (Revenue = $\\$150,000$; Rent = $\\$40,000$; Beans = $\\$20,000$; Wages = $\\$15,000$; Programmer salary foregone = $\\$90,000$; Savings interest foregone = $\\$2,000$). What is Bob's economic profit?",
+                options: [
+                    "$-\\$17,000$",
+                    "$\\$75,000$",
+                    "$\\$-2,000$",
+                    "$\\$15,000$"
+                ],
+                correctIndex: 0,
+                explanation: "Explicit costs = $\\$40,000 + \\$20,000 + \\$15,000 = \\$75,000$. Implicit costs = $\\$92,000$. Total Costs = $\\$167,000$. Economic Profit = $TR - \\text{Total Costs} = \\$150,000 - \\$167,000 = -\\$17,000$."
+            },
+            {
+                id: 20,
+                category: "The Costs of Production",
+                question: "Suppose a firm can produce 1,000 units of custom sneakers. The explicit costs are $\\$50,000$ and the implicit costs are $\\$30,000$. If the sneakers sell for $\\$100$ per pair, what is the firm's economic profit?",
+                options: [
+                    "$\\$20,000$",
+                    "$\\$50,000$",
+                    "$\\$70,000$",
+                    "$\\$100,000$"
+                ],
+                correctIndex: 0,
+                explanation: "Total Revenue = $1,000 \\times \\$100 = \\$100,000$. Total Costs = Explicit ($\\$50,000$) + Implicit ($\\$30,000$) = $\\$80,000$. Economic profit = $\\$100,000 - \\$80,000 = \\$20,000$."
+            },
+            {
+                id: 21,
+                category: "The Costs of Production",
+                question: "A factory produces custom surfboards. If average fixed cost is $\\$10$ and average total cost is $\\$50$ at 100 surfboards, what is the total variable cost of 100 surfboards?",
+                options: [
+                    "$\\$4,000$",
+                    "$\\$1,000$",
+                    "$\\$5,000$",
+                    "$\\$40$"
+                ],
+                correctIndex: 0,
+                explanation: "Average Variable Cost ($AVC$) = $ATC - AFC = \\$50 - \\$10 = \\$40$. Total Variable Cost ($VC$) = $AVC \\times Q = \\$40 \\times 100 = \\$4,000$."
+            },
+            {
+                id: 22,
+                category: "The Costs of Production",
+                question: "A commercial shoe factory has the following production schedule:\n0 workers: 0 shoes\n1 worker: 15 shoes\n2 workers: 35 shoes\n3 workers: 50 shoes\nWhat is the marginal product of the second worker?",
+                options: [
+                    "35 shoes",
+                    "20 shoes",
+                    "15 shoes",
+                    "17.5 shoes"
+                ],
+                correctIndex: 1,
+                explanation: "The marginal product of the 2nd worker is the increase in output when labor increases from 1 to 2: $35 - 15 = 20$ shoes."
+            },
+            {
+                id: 23,
+                category: "The Costs of Production",
+                question: "A boutique coffee house has the following short-run data:\n0 workers: 0 cups/hr\n1 worker: 12 cups/hr\n2 workers: 26 cups/hr\n3 workers: 38 cups/hr\n4 workers: 46 cups/hr\nAt what level of labor does diminishing marginal product begin?",
+                options: [
+                    "With the second worker.",
+                    "With the third worker.",
+                    "With the fourth worker.",
+                    "Diminishing marginal product is not present in this schedule."
+                ],
+                correctIndex: 1,
+                explanation: "Let's calculate Marginal Products:\n- 1st worker: $12 - 0 = 12$\n- 2nd worker: $26 - 12 = 14$\n- 3rd worker: $38 - 26 = 12$\n- 4th worker: $46 - 38 = 8$\nSince MP increases from 12 to 14, then falls to 12 with the 3rd worker, diminishing marginal product starts with the 3rd worker."
+            },
+            {
+                id: 24,
+                category: "The Costs of Production",
+                question: "A manufacturing plant has the following total costs:\nQ = 0: TC = $\\$50$\nQ = 1: TC = $\\$80$\nQ = 2: TC = $\\$120$\nQ = 3: TC = $\\$180$\nWhat is the average fixed cost at 2 units of output?",
+                options: [
+                    "$\\$25$",
+                    "$\\$60$",
+                    "$\\$40$",
+                    "$\\$50$"
+                ],
+                correctIndex: 0,
+                explanation: "Fixed cost is the total cost at zero output: $FC = \\$50$. At $Q = 2$, Average Fixed Cost ($AFC$) = $\\frac{FC}{Q} = \\frac{\\$50}{2} = \\$25$."
+            },
+            {
+                id: 25,
+                category: "The Costs of Production",
+                question: "Using the total cost data from the previous question, what is the average variable cost at 3 units of output?",
+                options: [
+                    "$\\$60$",
+                    "$\\$43.33$",
+                    "$\\$50$",
+                    "$\\$130$"
+                ],
+                correctIndex: 1,
+                explanation: "At $Q=3$, Total Cost = $\\$180$. Fixed Cost = $\\$50$. Therefore, Variable Cost = $TC - FC = \\$180 - \\$50 = \\$130$. Average Variable Cost ($AVC$) = $\\frac{\\$130}{3} = \\$43.33$."
+            },
+
+            // ==========================================
+            // TOPIC 2: FIRMS IN COMPETITIVE MARKETS (Ch. 14)
+            // ==========================================
+            {
+                id: 26,
+                category: "Firms in Competitive Markets",
+                question: "Which of the following is NOT a fundamental characteristic of a perfectly competitive market structure?",
+                options: [
+                    "Firms exhibit some degree of price-setting power due to product differentiation.",
+                    "There are many buyers and many sellers in the market.",
+                    "Firms can freely enter or exit the market in the long run.",
+                    "The goods offered by different sellers are largely homogeneous."
+                ],
+                correctIndex: 0,
+                explanation: "Perfect competition requires products to be perfect substitutes (homogeneous). Product differentiation is a characteristic of monopolistic competition or oligopoly, giving firms some price-setting power, whereas competitive firms are price takers."
+            },
+            {
+                id: 27,
+                category: "Firms in Competitive Markets",
+                question: "Because a perfectly competitive firm is a price taker, its marginal revenue ($MR$) is:",
+                options: [
+                    "greater than the market price of the product.",
+                    "equal to the market price of the product.",
+                    "less than the market price of the product.",
+                    "declining as the quantity produced increases."
+                ],
+                correctIndex: 1,
+                explanation: "A competitive firm can sell any quantity of output it wants at the market price $P$. Therefore, each additional unit sold increases total revenue by exactly $P$, meaning $P = MR$."
+            },
+            {
+                id: 28,
+                category: "Firms in Competitive Markets",
+                question: "A perfectly competitive farm harvests and sells wheat at a market price of $\\$8$ per bushel. If the farm increases its output from 500 bushels to 501 bushels, what is the marginal revenue of the 501st bushel?",
+                options: [
+                    "$\\$8$",
+                    "$\\$4,008$",
+                    "$\\$0$",
+                    "$\\$501$"
+                ],
+                correctIndex: 0,
+                explanation: "For a competitive firm, price equals marginal revenue ($P = MR$). Since the market price is $\\$8$, the marginal revenue for selling an additional bushel is exactly $\\$8$."
+            },
+            {
+                id: 29,
+                category: "Firms in Competitive Markets",
+                question: "What is the profit-maximizing rule for any firm, regardless of market structure?",
+                options: [
+                    "Produce where marginal revenue is greater than marginal cost.",
+                    "Produce where marginal revenue equals marginal cost ($MR = MC$).",
+                    "Produce where average total cost is minimized.",
+                    "Produce where price is equal to average variable cost."
+                ],
+                correctIndex: 1,
+                explanation: "To maximize profit, a firm should expand production as long as the revenue from an extra unit ($MR$) exceeds the cost of producing it ($MC$). Profit is maximized where $MR = MC$."
+            },
+            {
+                id: 30,
+                category: "Firms in Competitive Markets",
+                question: "Under what condition will a perfectly competitive firm decide to temporarily shut down production in the short run?",
+                options: [
+                    "If total revenue is less than total fixed costs ($TR < FC$).",
+                    "If market price is less than average total cost ($P < ATC$).",
+                    "If market price is less than average variable cost ($P < AVC$).",
+                    "If economic profit is exactly equal to zero."
+                ],
+                correctIndex: 2,
+                explanation: "In the short run, fixed costs are sunk. The firm should produce if its revenue covers its variable costs. If $TR < VC$, or equivalently $P < AVC$, the firm minimizes losses by shutting down."
+            },
+            {
+                id: 31,
+                category: "Firms in Competitive Markets",
+                question: "A competitive textbook printer faces a market price of $P = \\$40$ per book. At its current production level, its $ATC = \\$45$, its $AVC = \\$35$, and its $MC = \\$40$. What should this firm do in the short run?",
+                options: [
+                    "Shut down completely because it is making an economic loss.",
+                    "Continue operating at the current output level to minimize its losses.",
+                    "Increase its price to $\\$45$ to cover its average total costs.",
+                    "Increase production to spread its fixed costs over more books."
+                ],
+                correctIndex: 1,
+                explanation: "Since $P = MC = \\$40$, the firm is at the profit-maximizing (or loss-minimizing) output level. Because $P > AVC$ ($\\$40 > \\$35$), the firm is covering its variable costs and some fixed costs. Shutting down would result in losing all fixed costs, so it should continue operating."
+            },
+            {
+                id: 32,
+                category: "Firms in Competitive Markets",
+                question: "A competitive commercial laundry service has a total cost of $TC = 100 + 4Q^2$, where marginal cost is $MC = 8Q$. If the market price is $\\$32$, what is the profit-maximizing quantity of laundry loads?",
+                options: [
+                    "4 units",
+                    "8 units",
+                    "32 units",
+                    "2 units"
+                ],
+                correctIndex: 0,
+                explanation: "Set price equal to marginal cost: $P = MC \\implies 32 = 8Q \\implies Q = 4$. This is the profit-maximizing quantity."
+            },
+            {
+                id: 33,
+                category: "Firms in Competitive Markets",
+                question: "In the long run, a competitive firm will choose to exit the market if:",
+                options: [
+                    "market price is less than average variable cost ($P < AVC$).",
+                    "total revenue is less than total variable costs ($TR < VC$).",
+                    "market price is less than average total cost ($P < ATC$).",
+                    "accounting profits are positive but small."
+                ],
+                correctIndex: 2,
+                explanation: "In the long run, all costs are variable. A firm will exit if total revenue is less than total costs ($TR < TC$), which simplifies to $P < ATC$."
+            },
+            {
+                id: 34,
+                category: "Firms in Competitive Markets",
+                question: "An economist defines a sunk cost as:",
+                options: [
+                    "a cost that has already been committed and cannot be recovered.",
+                    "the implicit cost of capital invested in naval shipping vessels.",
+                    "any variable cost that changes with the scale of production.",
+                    "the tax liability incurred when a business assets are liquidated."
+                ],
+                correctIndex: 0,
+                explanation: "A sunk cost is a cost that has already been paid, is unrecoverable, and therefore should be ignored when making subsequent business decisions."
+            },
+            {
+                id: 35,
+                category: "Firms in Competitive Markets",
+                question: "Why is the short-run supply curve of a perfectly competitive firm represented by its marginal cost ($MC$) curve above the average variable cost ($AVC$) curve?",
+                options: [
+                    "Because fixed costs are zero in the short run.",
+                    "Because for any price above $AVC$, the firm's profit-maximizing quantity is found where $P = MC$.",
+                    "Because marginal cost is always equal to average variable cost.",
+                    "Because the firm can adjust its factory capacity in the short run."
+                ],
+                correctIndex: 1,
+                explanation: "For any price $P$ above $AVC$, the competitive firm determines its output by setting $P = MC$. If price falls below $AVC$, output is zero. Thus, the $MC$ curve above $AVC$ is the firm's supply curve."
+            },
+            {
+                id: 36,
+                category: "Firms in Competitive Markets",
+                question: "In the long run, what forces a perfectly competitive market to operate at the zero-profit equilibrium?",
+                options: [
+                    "Government price controls and regulatory caps.",
+                    "The entry of new firms when there are profits, and exit of existing firms when there are losses.",
+                    "Collusion among industry leaders to stabilize prices.",
+                    "The continuous rise in fixed costs as output expands."
+                ],
+                correctIndex: 1,
+                explanation: "If firms make short-run economic profits, new firms enter, increasing market supply and lowering prices. If firms make losses, some exit, reducing supply and raising prices. This entry/exit process stops only when economic profit is zero ($P = ATC$)."
+            },
+            {
+                id: 37,
+                category: "Firms in Competitive Markets",
+                question: "When a perfectly competitive industry is in long-run equilibrium, firms must be operating at:",
+                options: [
+                    "their efficient scale, where average total cost ($ATC$) is minimized.",
+                    "a point where marginal revenue is greater than average total cost.",
+                    "their maximum capacity, where average variable cost is minimized.",
+                    "the vertical portion of their marginal cost curve."
+                ],
+                correctIndex: 0,
+                explanation: "Zero-profit equilibrium requires $P = ATC$. Since firms also produce where $P = MC$, it must be that $MC = ATC$. The marginal-cost curve intersects the average-total-cost curve at its minimum, which is the efficient scale."
+            },
+            {
+                id: 38,
+                category: "Firms in Competitive Markets",
+                question: "If the long-run market supply curve for a competitive industry is perfectly horizontal, this implies that:",
+                options: [
+                    "all firms in the industry have different cost structures.",
+                    "the industry has constant costs, meaning input prices do not change as the industry expands.",
+                    "there are high barriers to entry preventing new firms from competing.",
+                    "the demand for the product is perfectly inelastic."
+                ],
+                correctIndex: 1,
+                explanation: "A horizontal long-run supply curve occurs in a constant-cost industry, where the entry of new firms does not bid up the prices of inputs (like labor or raw materials)."
+            },
+            {
+                id: 39,
+                category: "Firms in Competitive Markets",
+                question: "Why might the long-run market supply curve for an industry slope upward?",
+                options: [
+                    "Because some productive resources used in the industry may be available in limited quantities, and different firms have different costs.",
+                    "Because firms become more efficient as the industry expands.",
+                    "Because consumer demand decreases as industry supply increases.",
+                    "Because fixed costs decline as the number of firms grows."
+                ],
+                correctIndex: 0,
+                explanation: "If key inputs (like fertile land) are limited, entry bids up input prices, raising costs for all firms. Additionally, if newer entrants have higher costs than existing firms, a higher price is required to induce them to enter, creating an upward-sloping supply curve."
+            },
+            {
+                id: 40,
+                category: "Firms in Competitive Markets",
+                question: "Suppose a competitive firm is in long-run equilibrium. If market demand suddenly shifts to the right, what happens to the firm's economic profit in the short run and long run?",
+                options: [
+                    "Short-run profits increase; long-run profits return to zero.",
+                    "Short-run profits remain zero; long-run profits increase.",
+                    "Short-run profits increase; long-run profits remain positive.",
+                    "Short-run profits decrease; long-run profits return to zero."
+                ],
+                correctIndex: 0,
+                explanation: "In the short run, the increase in demand raises the market price, allowing the firm to make positive economic profits. In the long run, these profits attract new entrants, shifting supply right and pushing the price back down to the minimum $ATC$, returning economic profits to zero."
+            },
+            {
+                id: 41,
+                category: "Firms in Competitive Markets",
+                question: "A perfectly competitive firm's short-run supply curve is that portion of the ______________ curve that lies above ______________.",
+                options: [
+                    "marginal cost ($MC$); average variable cost ($AVC$)",
+                    "average total cost ($ATC$); marginal cost ($MC$)",
+                    "marginal cost ($MC$); average total cost ($ATC$)",
+                    "average variable cost ($AVC$); fixed cost ($FC$)"
+                ],
+                correctIndex: 0,
+                explanation: "As established by the shutdown rule, a firm will only produce in the short run if the price covers its average variable cost. For any price above $AVC$, the firm's supply curve is its $MC$ curve."
+            },
+            {
+                id: 42,
+                category: "Firms in Competitive Markets",
+                question: "A perfectly competitive firm's long-run supply curve is that portion of the ______________ curve that lies above ______________.",
+                options: [
+                    "marginal cost ($MC$); average total cost ($ATC$)",
+                    "marginal cost ($MC$); average variable cost ($AVC$)",
+                    "average total cost ($ATC$); average variable cost ($AVC$)",
+                    "average variable cost ($AVC$); marginal cost ($MC$)"
+                ],
+                correctIndex: 0,
+                explanation: "In the long run, all costs must be covered for a firm to remain in business. Therefore, the firm's long-run supply curve is its marginal-cost curve above the average-total-cost curve."
+            },
+            {
+                id: 43,
+                category: "Firms in Competitive Markets",
+                question: "A competitive firm is producing 100 units of output at a market price of $\\$10$. At this level, its $ATC$ is $\\$8$. What is the total profit of this firm?",
+                options: [
+                    "$\\$200$",
+                    "$\\$1,000$",
+                    "$\\$800$",
+                    "$\\$100$"
+                ],
+                correctIndex: 0,
+                explanation: "Profit is calculated as $(P - ATC) \\times Q = (\\$10 - \\$8) \\times 100 = \\$2 \\times 100 = \\$200$."
+            },
+            {
+                id: 44,
+                category: "Firms in Competitive Markets",
+                question: "If a competitive firm is making an economic loss of $\\$500$ in the short run, but continues to produce, this implies that its total revenue is:",
+                options: [
+                    "greater than its total variable cost.",
+                    "less than its total variable cost.",
+                    "exactly equal to its total fixed costs.",
+                    "greater than its total opportunity costs."
+                ],
+                correctIndex: 0,
+                explanation: "A firm continues to produce in the short run despite losses if it covers its variable costs ($TR > VC$). This minimizes losses because it can use the remaining revenue to pay a portion of its fixed costs."
+            },
+            {
+                id: 45,
+                category: "Firms in Competitive Markets",
+                question: "Suppose there are 1,005 identical competitive firms in an industry. Each firm has a short-run supply curve given by $Q = 2P - 4$ for $P \\ge 2$. What is the market supply curve for this industry?",
+                options: [
+                    "$Q_S = 2,000P - 4,000$",
+                    "$Q_S = 2P - 4$",
+                    "$Q_S = 2,000P - 4$",
+                    "$Q_S = 2P - 4,000$"
+                ],
+                correctIndex: 0,
+                explanation: "The market supply curve is the horizontal sum of individual supply curves: $Q_S = 1,000 \\times (2P - 4) = 2,000P - 4,000$."
+            },
+            {
+                id: 46,
+                category: "Firms in Competitive Markets",
+                question: "In the long-run equilibrium of a competitive market with free entry and exit, what is the relation between Price ($P$), Marginal Cost ($MC$), and Minimum Average Total Cost ($\\{min\\} ATC$)?",
+                options: [
+                    "$P = MC = \\{min\\} ATC$",
+                    "$P > MC = \\{min\\} ATC$",
+                    "$P = MC > \\{min\\} ATC$",
+                    "$P > MC > \\{min\\} ATC$"
+                ],
+                correctIndex: 0,
+                explanation: "Competitive firms maximize profit by setting $P = MC$. Free entry and exit drive economic profit to zero, which means $P = ATC$. Together, these require $P = MC = \\{min\\} ATC$."
+            },
+            {
+                id: 47,
+                category: "Firms in Competitive Markets",
+                question: "If a competitive firm's marginal cost exceeds its average variable cost, but is less than its average total cost, the firm should:",
+                options: [
+                    "continue to produce in the short run but exit in the long run.",
+                    "shut down immediately in the short run.",
+                    "exit the market immediately in the short run.",
+                    "increase production to achieve its efficient scale."
+                ],
+                correctIndex: 0,
+                explanation: "Since the price (which equals $MC$ for the competitive firm) is greater than $AVC$, the firm should continue to produce in the short run to cover its variable costs. Since price is less than $ATC$, it is making an economic loss and should exit in the long run."
+            },
+            {
+                id: 48,
+                category: "Firms in Competitive Markets",
+                question: "Suppose the cost of producing raw milk increases for all dairy farmers. In a perfectly competitive market, what is the short-run and long-run effect on market price?",
+                options: [
+                    "Price increases in the short run, and increases even more in the long run as some firms exit.",
+                    "Price remains constant in the short run, but increases in the long run.",
+                    "Price increases in the short run, but returns to its original level in the long run.",
+                    "Price decreases in both the short run and long run."
+                ],
+                correctIndex: 0,
+                explanation: "An increase in input costs shifts individual $MC$ and $ATC$ curves upward. Short-run market supply shifts left, raising the price. However, since firms now make economic losses at the new costs, some will exit the market in the long run, shifting supply further left and raising the price even more until profits return to zero."
+            },
+            {
+                id: 49,
+                category: "Firms in Competitive Markets",
+                question: "A competitive firm is currently producing 50 widgets and selling them for the market price of $\\$5$ each. The firm's $ATC$ at 50 widgets is $\\$6$. What is the firm's total revenue?",
+                options: [
+                    "$\\$250$",
+                    "$\\$300$",
+                    "$\\$-50$",
+                    "$\\$50$"
+                ],
+                correctIndex: 0,
+                explanation: "Total Revenue is calculated as $TR = P \\times Q = \\$5 \\times 50 = \\$250$."
+            },
+            {
+                id: 50,
+                category: "Firms in Competitive Markets",
+                question: "Refer to the competitive firm in the previous question (Q = 50, P = $\\$5$, ATC = $\\$6$). What is the firm's total economic profit?",
+                options: [
+                    "$-\\$50$",
+                    "$\\$250$",
+                    "$\\$300$",
+                    "$\\$50$"
+                ],
+                correctIndex: 0,
+                explanation: "Economic profit is calculated as $(P - ATC) \\times Q = (\\$5 - \\$6) \\times 50 = -\\$1 \\times 50 = -\\$50$ (a loss of $\\$50$)."
+            },
+
+            // ==========================================
+            // TOPIC 3: MONOPOLY (Ch. 15)
+            // ==========================================
+            {
+                id: 51,
+                category: "Monopoly",
+                question: "Which of the following is the fundamental source of monopoly power?",
+                options: [
+                    "Product differentiation in highly crowded urban markets.",
+                    "High fixed costs coupled with low variable costs.",
+                    "Barriers to entry that prevent competitors from joining the market.",
+                    "A horizontal marginal revenue curve."
+                ],
+                correctIndex: 2,
+                explanation: "A monopoly is the sole seller of its product because other firms cannot enter the market and compete with it. Therefore, barriers to entry are the fundamental source of monopoly power."
+            },
+            {
+                id: 52,
+                category: "Monopoly",
+                question: "An industry is classified as a natural monopoly when:",
+                options: [
+                    "a single firm owns a key natural resource used in production.",
+                    "a single firm can supply a good or service to an entire market at a lower cost than could two or more firms.",
+                    "the government grants a single firm the exclusive right to produce a good.",
+                    "the firm operates without any variable costs of production."
+                ],
+                correctIndex: 1,
+                explanation: "A natural monopoly arises when there are continuous economies of scale over the entire relevant range of market demand, making a single large provider more efficient than multiple smaller competing firms."
+            },
+            {
+                id: 53,
+                category: "Monopoly",
+                question: "How does the demand curve faced by a monopolist differ from that faced by a perfectly competitive firm?",
+                options: [
+                    "The monopolist faces a downward-sloping demand curve, while the competitive firm faces a horizontal demand curve.",
+                    "The monopolist faces a horizontal demand curve, while the competitive firm faces a downward-sloping demand curve.",
+                    "Both face downward-sloping demand curves, but the monopolist's demand is perfectly elastic.",
+                    "The monopolist faces a perfectly vertical demand curve."
+                ],
+                correctIndex: 0,
+                explanation: "A competitive firm is small relative to the market and is a price taker, so it faces a horizontal (perfectly elastic) demand curve. A monopoly is the sole producer, so its individual demand curve is the downward-sloping market demand curve."
+            },
+            {
+                id: 54,
+                category: "Monopoly",
+                question: "Because a monopolist must lower its price to sell an additional unit of output, its marginal revenue ($MR$) is:",
+                options: [
+                    "always equal to the price of the good.",
+                    "always less than the price of the good ($MR < P$).",
+                    "always greater than the price of the good.",
+                    "constant and horizontal."
+                ],
+                correctIndex: 1,
+                explanation: "To sell an additional unit, a monopolist must lower the price on all units sold. This price reduction on existing units reduces marginal revenue below the price of the extra unit sold ($MR < P$)."
+            },
+            {
+                id: 55,
+                category: "Monopoly",
+                question: "A monopolist faces a linear market demand curve given by $P = 100 - 2Q$. What is the monopolist's marginal revenue curve?",
+                options: [
+                    "$MR = 100 - 4Q$",
+                    "$MR = 100 - 2Q$",
+                    "$MR = 50 - Q$",
+                    "$MR = 100 - Q$"
+                ],
+                correctIndex: 0,
+                explanation: "For any linear demand curve of the form $P = a - bQ$, the marginal revenue curve has the same intercept and twice the slope: $MR = a - 2bQ$. Thus, $MR = 100 - 4Q$."
+            },
+            {
+                id: 56,
+                category: "Monopoly",
+                question: "Using the demand curve $P = 100 - 2Q$ and a constant marginal cost $MC = \\$20$, what is the monopolist's profit-maximizing quantity of output?",
+                options: [
+                    "20 units",
+                    "40 units",
+                    "10 units",
+                    "25 units"
+                ],
+                correctIndex: 0,
+                explanation: "Set $MR = MC$: $100 - 4Q = 20 \\implies 4Q = 80 \\implies Q = 20$ units."
+            },
+            {
+                id: 57,
+                category: "Monopoly",
+                question: "Refer to the monopolist from the previous question (Q = 20, Demand: $P = 100 - 2Q$). What price will the monopolist charge at the profit-maximizing level?",
+                options: [
+                    "$\\$60$",
+                    "$\\$20$",
+                    "$\\$80$",
+                    "$\\$100$"
+                ],
+                correctIndex: 0,
+                explanation: "Substitute the profit-maximizing quantity ($Q = 20$) into the demand equation: $P = 100 - 2(20) = 100 - 40 = \\$60$."
+            },
+            {
+                id: 58,
+                category: "Monopoly",
+                question: "A monopolist's price markup is defined as the extent to which price exceeds marginal cost ($P - MC$). Why is this markup considered socially inefficient?",
+                options: [
+                    "Because it results in a deadweight loss, as some consumers value the good at more than its marginal cost but less than the monopoly price.",
+                    "Because it reduces the monopolist's total profit.",
+                    "Because it increases the consumer surplus at the expense of producer surplus.",
+                    "Because it forces marginal cost to rise continuously."
+                ],
+                correctIndex: 0,
+                explanation: "Because the monopoly price is higher than marginal cost, some consumers who value the good at more than its cost of production do not buy it, creating a deadweight loss."
+            },
+            {
+                id: 59,
+                category: "Monopoly",
+                question: "What is price discrimination?",
+                options: [
+                    "The practice of selling the same good at different prices to different customers based on their willingness to pay.",
+                    "The government regulation that prevents monopolies from charging high prices.",
+                    "The practice of charging higher prices to consumers who buy in bulk.",
+                    "The illegal charging of different prices based on race or gender."
+                ],
+                correctIndex: 0,
+                explanation: "Price discrimination is the business practice of selling the same good at different prices to different customers based on their individual demand elasticity or willingness to pay."
+            },
+            {
+                id: 60,
+                category: "Monopoly",
+                question: "Under perfect price discrimination (first-degree price discrimination), which of the following is true?",
+                options: [
+                    "Consumer surplus is maximized, and deadweight loss is large.",
+                    "The monopolist charges everyone the same price and makes zero profit.",
+                    "The monopolist captures all consumer surplus, and deadweight loss is eliminated.",
+                    "Producer surplus is reduced to zero."
+                ],
+                correctIndex: 2,
+                explanation: "In perfect price discrimination, the monopolist charges each consumer exactly their maximum willingness to pay. This captures all consumer surplus as profit, but because every mutually beneficial trade occurs, deadweight loss is eliminated."
+            },
+            {
+                id: 61,
+                category: "Monopoly",
+                question: "Which of the following is a real-world example of price discrimination?",
+                options: [
+                    "Discounted movie tickets sold to senior citizens and students.",
+                    "A rise in the price of gasoline during holiday travel seasons.",
+                    "An increase in the price of apples due to a bad harvest.",
+                    "Charging higher prices for gourmet coffee than standard drip coffee."
+                ],
+                correctIndex: 0,
+                explanation: "Movie theaters offer discounts to seniors and students because these groups typically have lower incomes and higher demand elasticity, representing a classic case of price discrimination."
+            },
+            {
+                id: 62,
+                category: "Monopoly",
+                question: "When a government uses antitrust laws to prevent mergers that would reduce competition, it is attempting to:",
+                options: [
+                    "make monopolized industries more competitive.",
+                    "regulate the prices of natural monopolies.",
+                    "turn private monopolies into public enterprises.",
+                    "eliminate price discrimination."
+                ],
+                correctIndex: 0,
+                explanation: "Antitrust laws give the government power to block mergers, break up large companies, and prevent anti-competitive behaviors to promote market competition."
+            },
+            {
+                id: 63,
+                category: "Monopoly",
+                question: "If a regulatory agency forces a natural monopoly to set price equal to its marginal cost ($P = MC$), what is the typical result?",
+                options: [
+                    "The firm will make high economic profits.",
+                    "The firm will suffer economic losses and exit the market.",
+                    "The firm will operate at its efficient scale and break even.",
+                    "The firm's demand curve will become perfectly horizontal."
+                ],
+                explanation: "Because natural monopolies have declining average total costs, their marginal cost is always below average total cost ($MC < ATC$). Forcing $P = MC$ means price is below $ATC$, causing the firm to make a loss and eventually shut down.",
+                correctIndex: 1
+            },
+            {
+                id: 64,
+                category: "Monopoly",
+                question: "To resolve the loss-making issue of marginal-cost pricing in a regulated natural monopoly, regulators often allow the firm to set price equal to:",
+                options: [
+                    "average total cost ($P = ATC$), known as average-cost pricing.",
+                    "marginal revenue ($P = MR$).",
+                    "double the marginal cost.",
+                    "average variable cost ($P = AVC$)."
+                ],
+                correctIndex: 0,
+                explanation: "Average-cost pricing ($P = ATC$) allows the natural monopoly to earn zero economic profit (break even), ensuring it remains in business while preventing it from charging the unregulated monopoly price."
+            },
+            {
+                id: 65,
+                category: "Monopoly",
+                question: "A monopolist's profit-maximizing output level is ______________ than the socially efficient output level, and its price is ______________ than the socially efficient price.",
+                options: [
+                    "lower; higher",
+                    "higher; lower",
+                    "lower; lower",
+                    "higher; higher"
+                ],
+                correctIndex: 0,
+                explanation: "Compared to a competitive market (which is socially efficient), a monopolist restricts output to raise the price, resulting in a lower quantity and a higher price."
+            },
+            {
+                id: 66,
+                category: "Monopoly",
+                question: "If a monopolist is producing at a level where $MR = \\$15$ and $MC = \\$10$, how can the monopolist increase its profit?",
+                options: [
+                    "By increasing its output and lowering its price.",
+                    "By decreasing its output and raising its price.",
+                    "By keeping output constant and raising its price.",
+                    "By shutting down production completely."
+                ],
+                correctIndex: 0,
+                explanation: "Since $MR > MC$, the revenue from producing one more unit exceeds the cost of producing it. The firm should increase its output (which requires lowering the price along the demand curve) to increase its profit."
+            },
+            {
+                id: 67,
+                category: "Monopoly",
+                question: "A patented drug is sold by a monopoly pharmaceutical firm. When the patent expires and generic drugs enter the market, what happens to price and quantity?",
+                options: [
+                    "Price decreases, and quantity increases.",
+                    "Price increases, and quantity decreases.",
+                    "Both price and quantity increase.",
+                    "Both price and quantity decrease."
+                ],
+                correctIndex: 0,
+                explanation: "The expiration of a patent transforms a monopoly market into a competitive market. This increase in competition drives the price down toward marginal cost and expands the total quantity sold."
+            },
+            {
+                id: 68,
+                category: "Monopoly",
+                question: "Which of the following is NOT an option for governments responding to the inefficiency of a monopoly?",
+                options: [
+                    "Forcing the monopoly to maximize total consumer surplus.",
+                    "Regulating the pricing decisions of the monopoly.",
+                    "Turning the private monopoly into a public enterprise.",
+                    "Doing nothing at all."
+                ],
+                correctIndex: 0,
+                explanation: "Governments can use antitrust laws, regulate prices, turn monopolies into public enterprises, or do nothing. Forcing a private firm to maximize consumer surplus is not a standard regulatory policy option."
+            },
+            {
+                id: 69,
+                category: "Monopoly",
+                question: "The deadweight loss associated with a monopoly is represented graphically by:",
+                options: [
+                    "the area of the triangle between the demand curve and the marginal cost curve, bounded by the monopoly quantity and the efficient quantity.",
+                    "the entire area of producer surplus earned by the monopolist.",
+                    "the difference between total revenue and total variable cost.",
+                    "the area of consumer surplus captured by the monopolist."
+                ],
+                correctIndex: 0,
+                explanation: "Deadweight loss is the triangle representing the loss of total surplus from transactions that do not occur because the monopoly price is above marginal cost."
+            },
+            {
+                id: 70,
+                category: "Monopoly",
+                question: "If a monopolist has a constant marginal cost of $MC = \\$10$, and the price elasticity of demand for its product is constant at $-2$, what is the profit-maximizing price? (Hint: $P = MC / [1 + (1 / e_d)]$, where $e_d$ is elasticity).",
+                options: [
+                    "$\\$20$",
+                    "$\\$10$",
+                    "$\\$15$",
+                    "$\\$30$"
+                ],
+                correctIndex: 0,
+                explanation: "Using the markup formula: $P = MC / [1 + (1 / e_d)] = 10 / [1 + (1 / -2)] = 10 / 0.5 = \\$20$."
+            },
+            {
+                id: 71,
+                category: "Monopoly",
+                question: "A monopolist is currently producing at an output level where its $ATC = \\$30$, the market price is $P = \\$50$, and it produces $Q = 100$ units. What is the total profit of this monopoly?",
+                options: [
+                    "$\\$2,000$",
+                    "$\\$5,000$",
+                    "$\\$3,000$",
+                    "$\\$1,000$"
+                ],
+                correctIndex: 0,
+                explanation: "Profit = $(P - ATC) \\times Q = (\\$50 - \\$30) \\times 100 = \\$20 \\times 100 = \\$2,000$."
+            },
+            {
+                id: 72,
+                category: "Monopoly",
+                question: "Why does price discrimination require that the seller be able to prevent arbitrage?",
+                options: [
+                    "Because otherwise, buyers in the low-price market would resell the good to buyers in the high-price market, eliminating the price difference.",
+                    "Because arbitrage increases the firm's marginal cost.",
+                    "Because arbitrage is a federal crime under antitrust legislation.",
+                    "Because arbitrage causes the market demand curve to shift left."
+                ],
+                correctIndex: 0,
+                explanation: "Arbitrage is the process of buying a good low in one market and selling it high in another. If arbitrage is possible, the low-price group will resell to the high-price group, undermining the price discrimination strategy."
+            },
+            {
+                id: 73,
+                category: "Monopoly",
+                question: "Under which market structure is there NO supply curve?",
+                options: [
+                    "Monopoly",
+                    "Perfect Competition",
+                    "Both Monopoly and Perfect Competition",
+                    "Neither Monopoly nor Perfect Competition"
+                ],
+                correctIndex: 0,
+                explanation: "A monopoly does not have a supply curve. A supply curve shows the quantity a firm chooses to supply at any given market price. Because a monopolist is a price maker, it chooses price and quantity simultaneously based on both demand and marginal cost."
+            },
+            {
+                id: 74,
+                category: "Monopoly",
+                question: "If a monopolist's marginal cost curve is horizontal, and its demand curve is linear and downward-sloping, how does the monopoly price compare to the competitive price?",
+                options: [
+                    "The monopoly price is higher, exactly halfway between the marginal cost and the vertical demand intercept.",
+                    "The monopoly price is exactly double the competitive price.",
+                    "The monopoly price is the same because marginal cost is constant.",
+                    "The monopoly price is lower because of economies of scale."
+                ],
+                correctIndex: 0,
+                explanation: "For a linear demand curve $P = a - bQ$ and constant $MC = c$, the competitive price is $P_C = c$. The monopoly price is $P_M = (a + c) / 2$, which is exactly halfway between the vertical intercept $a$ and marginal cost $c$."
+            },
+            {
+                id: 75,
+                category: "Monopoly",
+                question: "A natural monopoly's average total cost curve is:",
+                options: [
+                    "downward-sloping across all relevant ranges of output.",
+                    "U-shaped and minimized at a very low output level.",
+                    "constantly upward-sloping.",
+                    "horizontal."
+                ],
+                correctIndex: 0,
+                explanation: "A natural monopoly's defining feature is continuous economies of scale, meaning its average total cost curve ($ATC$) declines continuously over the entire range of market demand."
+            },
+
+            // ==========================================
+            // TOPIC 4: AGGREGATE DEMAND & AGGREGATE SUPPLY
+            // ==========================================
+            {
+                id: 76,
+                category: "Aggregate Demand & Supply",
+                question: "Which of the following is NOT one of the three key facts about short-run economic fluctuations?",
+                options: [
+                    "Economic fluctuations are regular and highly predictable.",
+                    "As output falls, unemployment rises.",
+                    "Most macroeconomic quantities fluctuate together.",
+                    "Real GDP is the variable most commonly used to track short-run changes."
+                ],
+                correctIndex: 0,
+                explanation: "Economic fluctuations are irregular and largely unpredictable. While we can track business cycles, we cannot predict their timing or duration with high precision."
+            },
+            {
+                id: 77,
+                category: "Aggregate Demand & Supply",
+                question: "The Aggregate Demand ($AD$) curve slopes downward because of three economic effects. Which of the following is NOT one of these effects?",
+                options: [
+                    "The Sticky-Price Effect",
+                    "The Wealth Effect",
+                    "The Interest-Rate Effect",
+                    "The Exchange-Rate Effect"
+                ],
+                correctIndex: 0,
+                explanation: "The wealth, interest-rate, and exchange-rate effects explain why aggregate demand slopes downward (changes in price level affect consumption, investment, and net exports). The sticky-price theory explains why the Aggregate *Supply* curve slopes upward in the short run."
+            },
+            {
+                id: 78,
+                category: "Aggregate Demand & Supply",
+                question: "According to the wealth effect, a lower price level in the economy:",
+                options: [
+                    "increases the real value of money balances, making consumers feel wealthier and encouraging them to spend more.",
+                    "decreases the real purchasing power of savings, reducing consumption.",
+                    "forces commercial banks to lower interest rates on loans.",
+                    "makes domestic goods cheaper relative to foreign goods, boosting exports."
+                ],
+                correctIndex: 0,
+                explanation: "A decrease in the price level raises the real value of money. Consumers feel wealthier, which increases consumer spending and shifts aggregate demand along the curve."
+            },
+            {
+                id: 79,
+                category: "Aggregate Demand & Supply",
+                question: "According to the interest-rate effect, a higher price level causes interest rates to ______________, which ______________ investment spending.",
+                options: [
+                    "rise; discourages",
+                    "fall; encourages",
+                    "rise; encourages",
+                    "fall; discourages"
+                ],
+                correctIndex: 0,
+                explanation: "A higher price level means people need more money to conduct transactions, raising money demand, which bids up the interest rate. Higher interest rates increase the cost of borrowing, reducing investment spending."
+            },
+            {
+                id: 80,
+                category: "Aggregate Demand & Supply",
+                question: "If a government decides to increase its spending on infrastructure by $\\$200$ billion, this will directly cause:",
+                options: [
+                    "the Aggregate Demand curve to shift to the right.",
+                    "the Aggregate Demand curve to shift to the left.",
+                    "a movement upward along a stationary Aggregate Demand curve.",
+                    "the Long-Run Aggregate Supply curve to shift to the left."
+                ],
+                correctIndex: 0,
+                explanation: "An increase in government purchases ($G$) is a direct component of GDP ($Y = C + I + G + NX$). This increases aggregate demand at any given price level, shifting the $AD$ curve to the right."
+            },
+            {
+                id: 81,
+                category: "Aggregate Demand & Supply",
+                question: "Why is the Long-Run Aggregate Supply ($LRAS$) curve vertical?",
+                options: [
+                    "Because the economy's long-run production of goods and services depends on its supply of labor, capital, natural resources, and technology, not on the price level.",
+                    "Because prices are completely sticky in the long run.",
+                    "Because the government controls all productive inputs in the long run.",
+                    "Because aggregate demand is always equal to aggregate supply in the long run."
+                ],
+                correctIndex: 0,
+                explanation: "In the long run, real GDP is determined by real factors of production (the classical dichotomy). Changes in the price level are nominal and have no effect on the economy's productive capacity, making $LRAS$ vertical."
+            },
+            {
+                id: 82,
+                category: "Aggregate Demand & Supply",
+                question: "The position of the vertical Long-Run Aggregate Supply ($LRAS$) curve represents:",
+                options: [
+                    "the natural rate of output, or full-employment GDP.",
+                    "the absolute maximum output the economy can produce if everyone worked 24 hours a day.",
+                    "the point where inflation is exactly equal to zero.",
+                    "the level of output where there is zero frictional unemployment."
+                ],
+                correctIndex: 0,
+                explanation: "The natural rate of output (or potential GDP) is the level of production achieved when the economy's resources are employed at their normal, sustainable rates, corresponding to the natural rate of unemployment."
+            },
+            {
+                id: 83,
+                category: "Aggregate Demand & Supply",
+                question: "Which of the following would shift the Long-Run Aggregate Supply ($LRAS$) curve to the right?",
+                options: [
+                    "An increase in the price level.",
+                    "An increase in the nation's capital stock or technological knowledge.",
+                    "An increase in nominal wages demanded by workers.",
+                    "An increase in consumer confidence."
+                ],
+                correctIndex: 1,
+                explanation: "An increase in real productive capabilities—such as more machinery (capital) or an improvement in technology—increases potential GDP, shifting both $SRAS$ and $LRAS$ to the right."
+            },
+            {
+                id: 84,
+                category: "Aggregate Demand & Supply",
+                question: "The Short-Run Aggregate Supply ($SRAS$) curve slopes upward. Which theory explains this by suggesting that nominal wages are slow to adjust to changing economic conditions?",
+                options: [
+                    "The Sticky-Wage Theory",
+                    "The Sticky-Price Theory",
+                    "The Misperceptions Theory",
+                    "The Classical Dichotomy Theory"
+                ],
+                correctIndex: 0,
+                explanation: "The sticky-wage theory posits that nominal wages are slow to adjust (due to long-term contracts or social norms). If the price level falls below expectations, real wages rise, making production less profitable and causing firms to cut back on output."
+            },
+            {
+                id: 85,
+                category: "Aggregate Demand & Supply",
+                question: "According to the sticky-price theory, an unexpected fall in the price level leaves some firms with prices that are temporarily too high, which:",
+                options: [
+                    "depresses their sales and induces them to cut back on production.",
+                    "increases their profit margins and encourages them to hire more workers.",
+                    "shifts their individual supply curves to the right.",
+                    "eliminates menu costs."
+                ],
+                correctIndex: 0,
+                explanation: "Because of menu costs, some firms do not immediately adjust their prices when the overall price level falls. Their products become relatively expensive, sales fall, and they reduce production."
+            },
+            {
+                id: 86,
+                category: "Aggregate Demand & Supply",
+                question: "If the expected price level in the economy increases, this will cause:",
+                options: [
+                    "the Short-Run Aggregate Supply ($SRAS$) curve to shift to the left.",
+                    "the Short-Run Aggregate Supply ($SRAS$) curve to shift to the right.",
+                    "the Aggregate Demand curve to shift to the right.",
+                    "the Long-Run Aggregate Supply ($LRAS$) curve to shift to the left."
+                ],
+                correctIndex: 0,
+                explanation: "When workers and firms expect a higher price level, they negotiate higher nominal wages to maintain real purchasing power. This increase in production costs shifts the short-run aggregate supply ($SRAS$) curve to the left."
+            },
+            {
+                id: 87,
+                category: "Aggregate Demand & Supply",
+                question: "Suppose a sudden stock market crash reduces household wealth. What is the short-run effect on the price level and real output?",
+                options: [
+                    "Price level decreases; real output decreases.",
+                    "Price level increases; real output increases.",
+                    "Price level decreases; real output remains unchanged.",
+                    "Price level increases; real output decreases."
+                ],
+                correctIndex: 0,
+                explanation: "A stock market crash reduces household wealth, leading to lower consumer spending ($C$). This shifts the aggregate demand ($AD$) curve to the left, causing a drop in both the general price level and real economic output."
+            },
+            {
+                id: 88,
+                category: "Aggregate Demand & Supply",
+                question: "Using the situation from the previous question (aggregate demand shifted left, causing a recessionary gap), what is the long-run self-correcting adjustment process?",
+                options: [
+                    "As wages and expectations adjust downward over time, the $SRAS$ curve shifts to the right, returning output to the natural rate at a lower price level.",
+                    "The government must increase taxes to shift aggregate demand back to its original position.",
+                    "Workers demand higher wages, shifting $SRAS$ to the left and raising prices.",
+                    "The $LRAS$ curve shifts to the left to match the lower short-run output."
+                ],
+                correctIndex: 0,
+                explanation: "During a recession, high unemployment puts downward pressure on wages. As nominal wages and resource costs fall, production costs decrease, shifting the $SRAS$ curve to the right until the economy reaches equilibrium on the vertical $LRAS$ line at a lower price level."
+            },
+            {
+                id: 89,
+                category: "Aggregate Demand & Supply",
+                question: "An economic situation characterized by falling output (recession) and rising prices (inflation) is known as:",
+                options: [
+                    "Stagflation",
+                    "Hyperinflation",
+                    "A liquidity trap",
+                    "An inflationary gap"
+                ],
+                correctIndex: 0,
+                explanation: "Stagflation occurs when the economy experiences stagnant output (recession) and inflation simultaneously, typically caused by a sudden adverse supply shock."
+            },
+            {
+                id: 90,
+                category: "Aggregate Demand & Supply",
+                question: "Which of the following events is most likely to cause stagflation?",
+                options: [
+                    "A severe geopolitical conflict that doubles the world price of crude oil.",
+                    "An increase in consumer spending fueled by credit expansion.",
+                    "A tax cut that increases business investment.",
+                    "An appreciation of the domestic currency that reduces exports."
+                ],
+                correctIndex: 0,
+                explanation: "A sharp increase in the price of oil is an adverse supply shock. It raises production costs across the economy, shifting the $SRAS$ curve to the left, which reduces output (stagnation) and increases prices (inflation)."
+            },
+            {
+                id: 91,
+                category: "Aggregate Demand & Supply",
+                question: "Suppose the economy is in a long-run equilibrium. A sudden wave of optimism among business owners leads to an increase in investment spending. In the short run, this will cause:",
+                options: [
+                    "an inflationary gap, where output rises above the natural rate and the price level rises.",
+                    "a recessionary gap, where output falls below the natural rate and the price level falls.",
+                    "stagflation, where output falls and the price level rises.",
+                    "an increase in the natural rate of output."
+                ],
+                correctIndex: 0,
+                explanation: "An increase in investment spending shifts the Aggregate Demand ($AD$) curve to the right. In the short run, this causes real output to exceed the natural rate (creating an inflationary gap) and drives up the price level."
+            },
+            {
+                id: 92,
+                category: "Aggregate Demand & Supply",
+                question: "Refer to the inflationary gap in the previous question. How does the economy self-correct in the long run if the government does not intervene?",
+                options: [
+                    "Over time, workers demand higher wages to cope with the rising price level, shifting the $SRAS$ curve to the left, returning output to the natural rate at a higher price level.",
+                    "The $LRAS$ curve shifts to the right to meet the higher short-run demand.",
+                    "Wages fall, shifting the $SRAS$ curve to the right and lowering prices further.",
+                    "Aggregate demand naturally shifts back to its original position without any price adjustments."
+                ],
+                correctIndex: 0,
+                explanation: "In an inflationary gap, low unemployment and high demand lead to upward pressure on wages. As nominal wages and input costs rise, the $SRAS$ curve shifts to the left, returning output to the natural rate on the vertical $LRAS$ line at a permanently higher price level."
+            },
+            {
+                id: 93,
+                category: "Aggregate Demand & Supply",
+                question: "If an economy is experiencing a recessionary gap, policymakers can use stabilization policy to accelerate recovery. To do this, they should use ______________ policy to shift ______________.",
+                options: [
+                    "expansionary fiscal or monetary; Aggregate Demand to the right",
+                    "contractionary fiscal; Aggregate Supply to the right",
+                    "expansionary fiscal; Aggregate Supply to the left",
+                    "contractionary monetary; Aggregate Demand to the left"
+                ],
+                correctIndex: 0,
+                explanation: "To close a recessionary gap, policymakers can use expansionary fiscal policy (increasing government spending or cutting taxes) or expansionary monetary policy (increasing the money supply to lower interest rates) to shift the $AD$ curve to the right, restoring full employment."
+            },
+            {
+                id: 94,
+                category: "Aggregate Demand & Supply",
+                question: "Why do some economists advocate for a 'hands-off' approach when the economy experiences short-run fluctuations?",
+                options: [
+                    "Because they believe the economy's self-correcting mechanisms work efficiently and policy interventions suffer from long lags.",
+                    "Because they believe government spending has no effect on Aggregate Demand.",
+                    "Because they believe aggregate demand cannot be shifted in the short run.",
+                    "Because they believe inflation is beneficial for economic growth."
+                ],
+                correctIndex: 0,
+                explanation: "Proponents of a hands-off approach argue that monetary and fiscal policies suffer from lag effects (recognition, legislative, and operational lags). By the time the policy takes effect, the economy may have already self-corrected, making the intervention destabilizing."
+            },
+            {
+                id: 95,
+                category: "Aggregate Demand & Supply",
+                question: "If the central bank increases the money supply, the short-run effect is a/an ______________ in the interest rate, which ______________ the aggregate quantity of goods and services demanded.",
+                options: [
+                    "decrease; increases",
+                    "increase; decreases",
+                    "decrease; decreases",
+                    "increase; increases"
+                ],
+                correctIndex: 0,
+                explanation: "An increase in the money supply lowers the interest rate. Lower interest rates make borrowing cheaper for households and firms, boosting investment and consumption, which increases aggregate demand."
+            },
+            {
+                id: 96,
+                category: "Aggregate Demand & Supply",
+                question: "A classical economist who believes in the neutrality of money would argue that an increase in the money supply in the long run will:",
+                options: [
+                    "increase the general price level but leave real output and employment unchanged.",
+                    "increase both the general price level and real output.",
+                    "leave the general price level unchanged but increase real output.",
+                    "decrease both the price level and real output."
+                ],
+                correctIndex: 0,
+                explanation: "In the long run, money neutrality holds. Increasing the money supply shifts the $AD$ curve to the right, but the long-run supply curve is vertical. Therefore, the only long-run effect is a proportional increase in the price level, leaving real variables (output, employment) unchanged."
+            },
+            {
+                id: 97,
+                category: "Aggregate Demand & Supply",
+                question: "What is the primary trade-off faced by policymakers when trying to counter stagflation caused by an adverse supply shock?",
+                options: [
+                    "They can either shift $AD$ right to restore output (causing more inflation) or shift $AD$ left to fight inflation (causing more recession).",
+                    "They can either shift $LRAS$ to the left or $SRAS$ to the right.",
+                    "They can either increase taxes or decrease government spending.",
+                    "They can either increase the natural rate of output or decrease unemployment."
+                ],
+                correctIndex: 0,
+                explanation: "Stagflation leaves policymakers with a dilemma: if they use expansionary policy to boost output, they worsen inflation. If they use contractionary policy to fight inflation, they worsen the recession."
+            },
+            {
+                id: 98,
+                category: "Aggregate Demand & Supply",
+                question: "In the AD-AS model, a technological breakthrough that improves economy-wide productivity will shift:",
+                options: [
+                    "both the Short-Run and Long-Run Aggregate Supply curves to the right.",
+                    "only the Short-Run Aggregate Supply curve to the right.",
+                    "only the Aggregate Demand curve to the right.",
+                    "the Long-Run Aggregate Supply curve to the left."
+                ],
+                correctIndex: 0,
+                explanation: "Technological improvements increase the economy's productive capacity, shifting both the short-run ($SRAS$) and long-run aggregate supply ($LRAS$) curves to the right."
+            },
+            {
+                id: 99,
+                category: "Aggregate Demand & Supply",
+                question: "If a government decides to increase taxes on consumer income, how will this affect the AD-AS equilibrium in the short run?",
+                options: [
+                    "Aggregate Demand shifts to the left, causing a lower price level and lower output.",
+                    "Aggregate Demand shifts to the right, causing a higher price level and higher output.",
+                    "Short-Run Aggregate Supply shifts to the left, causing stagflation.",
+                    "Long-Run Aggregate Supply shifts to the left, reducing potential GDP."
+                ],
+                correctIndex: 0,
+                explanation: "Higher taxes reduce disposable income, leading to a decrease in consumer spending ($C$). This shifts the aggregate demand ($AD$) curve to the left, lowering both the short-run price level and real output."
+            },
+            {
+                id: 100,
+                category: "Aggregate Demand & Supply",
+                question: "In the short run, an increase in the price of a key resource like steel will shift the ______________ curve to the ______________, resulting in higher prices and lower output.",
+                options: [
+                    "Short-Run Aggregate Supply ($SRAS$); left",
+                    "Short-Run Aggregate Supply ($SRAS$); right",
+                    "Aggregate Demand ($AD$); left",
+                    "Long-Run Aggregate Supply ($LRAS$); left"
+                ],
+                correctIndex: 0,
+                explanation: "An increase in resource costs raises overall production costs, shifting the upward-sloping short-run aggregate supply ($SRAS$) curve to the left. This results in cost-push inflation and falling real output."
+            }
+        ];
+
+        // Global State Management
+        const state = {
+            questions: [...EXAM_DATABASE],
+            answers: Array(100).fill(null), // tracks chosen option index (0-3) for each question
+            flagged: Array(100).fill(false), // tracks flagged state (true/false)
+            currentIdx: 0,
+            examSubmitted: false,
+            filter: 'all', // 'all', 'unanswered', 'flagged'
+            timeRemaining: 120 * 60, // 120 minutes in seconds
+            timerInterval: null
+        };
+
+        // UI References
+        const elements = {
+            questionCard: document.getElementById('question-card'),
+            questionCategory: document.getElementById('question-category'),
+            questionNumberBadge: document.getElementById('question-number-badge'),
+            questionText: document.getElementById('question-text'),
+            optionsContainer: document.getElementById('options-container'),
+            prevBtn: document.getElementById('prev-btn'),
+            nextBtn: document.getElementById('next-btn'),
+            flagBtn: document.getElementById('flag-btn'),
+            flagIcon: document.getElementById('flag-icon'),
+            flagText: document.getElementById('flag-text'),
+            matrixGrid: document.getElementById('matrix-grid'),
+            statCompleted: document.getElementById('stat-completed'),
+            statRemaining: document.getElementById('stat-remaining'),
+            statFlagged: document.getElementById('stat-flagged'),
+            progressBar: document.getElementById('progress-indicator-bar'),
+            headerStats: document.getElementById('header-stats'),
+            timerDisplay: document.getElementById('countdown-timer'),
+            submitBtn: document.getElementById('submit-exam-btn'),
+            resetBtn: document.getElementById('reset-exam-btn'),
+            explanationPanel: document.getElementById('explanation-panel'),
+            explanationText: document.getElementById('explanation-text'),
+            scoreModal: document.getElementById('score-modal'),
+            modalScorePct: document.getElementById('modal-score-pct'),
+            modalScoreRaw: document.getElementById('modal-score-raw'),
+            modalTimeSpent: document.getElementById('modal-time-spent'),
+            modalPerfRank: document.getElementById('modal-perf-rank'),
+            modalReviewBtn: document.getElementById('modal-review-btn'),
+            modalCloseBtn: document.getElementById('modal-close-btn'),
+            alertModal: document.getElementById('alert-modal'),
+            alertTitle: document.getElementById('alert-title'),
+            alertMessage: document.getElementById('alert-message'),
+            alertCancel: document.getElementById('alert-cancel-btn'),
+            alertConfirm: document.getElementById('alert-confirm-btn')
+        };
+
+        // Dark/Light Theme Handler
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+
+        // Custom Modal Prompt system (avoids browser alerts)
+        function showCustomAlert(title, message, isConfirmOnly = false, onConfirm = null) {
+            elements.alertTitle.textContent = title;
+            elements.alertMessage.textContent = message;
+            elements.alertModal.classList.remove('hidden');
+            
+            if (isConfirmOnly) {
+                elements.alertCancel.classList.add('hidden');
+                elements.alertConfirm.className = "w-full py-2 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-lg text-xs";
+            } else {
+                elements.alertCancel.classList.remove('hidden');
+                elements.alertConfirm.className = "w-1/2 py-2 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-lg text-xs";
+            }
+
+            // Cleanup old listeners
+            const newConfirm = elements.alertConfirm.cloneNode(true);
+            elements.alertConfirm.parentNode.replaceChild(newConfirm, elements.alertConfirm);
+            elements.alertConfirm = newConfirm;
+
+            elements.alertConfirm.addEventListener('click', () => {
+                elements.alertModal.classList.add('hidden');
+                if (onConfirm) onConfirm();
+            });
+
+            elements.alertCancel.onclick = () => {
+                elements.alertModal.classList.add('hidden');
+            };
+        }
+
+        // Active Question Rendering
+        function renderQuestion() {
+            const currentQ = state.questions[state.currentIdx];
+            
+            // Set Categories and Indices
+            elements.questionCategory.textContent = currentQ.category;
+            elements.questionNumberBadge.textContent = `Question ${state.currentIdx + 1} of 100`;
+            elements.questionText.textContent = currentQ.question;
+
+            // Handle Specific Visual Structures (e.g. Tables/Schedules for production questions)
+            const visualContainer = document.getElementById('visual-addition');
+            visualContainer.innerHTML = ''; // reset first
+
+            if (currentQ.id === 22) {
+                visualContainer.appendChild(createTableHTML([
+                    ["Labor (Workers)", "0", "1", "2", "3"],
+                    ["Total Output (Shoes)", "0", "15", "35", "50"]
+                ]));
+            } else if (currentQ.id === 23) {
+                visualContainer.appendChild(createTableHTML([
+                    ["Labor (Workers)", "0", "1", "2", "3", "4"],
+                    ["Total Output (Cups/hr)", "0", "12", "26", "38", "46"]
+                ]));
+            } else if (currentQ.id === 24 || currentQ.id === 25) {
+                visualContainer.appendChild(createTableHTML([
+                    ["Output (Q)", "0", "1", "2", "3"],
+                    ["Total Cost ($TC)", "$50", "$80", "$120", "$180"]
+                ]));
+            }
+
+            // Render Choices
+            elements.optionsContainer.innerHTML = '';
+            currentQ.options.forEach((optText, index) => {
+                const isSelected = state.answers[state.currentIdx] === index;
+                const optButton = document.createElement('button');
+                optButton.className = `w-full text-left p-4 rounded-xl border flex items-center justify-between transition-all group ${
+                    isSelected 
+                        ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40 text-primary-900 dark:text-primary-100 font-medium' 
+                        : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300'
+                }`;
+
+                // Prevent adjustments if exam is already finalized
+                if (!state.examSubmitted) {
+                    optButton.onclick = () => selectOption(index);
+                }
+
+                // Shuffling Letter Prefixes
+                const optLetter = String.fromCharCode(65 + index); // A, B, C, D
+                
+                let feedbackStyle = '';
+                let iconHTML = '';
+
+                // Show correct/incorrect indicator if submitted
+                if (state.examSubmitted) {
+                    const isCorrect = index === currentQ.correctIndex;
+                    const wasChosen = state.answers[state.currentIdx] === index;
+
+                    if (isCorrect) {
+                        feedbackStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 font-semibold';
+                        iconHTML = `<svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>`;
+                    } else if (wasChosen) {
+                        feedbackStyle = 'border-red-500 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-100';
+                        iconHTML = `<svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>`;
+                    }
+                    if (feedbackStyle) optButton.className = `w-full text-left p-4 rounded-xl border flex items-center justify-between transition-all ${feedbackStyle}`;
+                }
+
+                optButton.innerHTML = `
+                    <div class="flex items-center space-x-3.5">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${
+                            isSelected 
+                                ? 'bg-primary-500 text-white' 
+                                : 'bg-slate-100 dark:bg-slate-900 text-slate-500'
+                        }">${optLetter}</span>
+                        <span class="text-sm select-none">${optText}</span>
+                    </div>
+                    <div>${iconHTML}</div>
+                `;
+                elements.optionsContainer.appendChild(optButton);
+            });
+
+            // Handle Flag status UI
+            const isFlagged = state.flagged[state.currentIdx];
+            if (isFlagged) {
+                elements.flagIcon.classList.remove('fill-none');
+                elements.flagIcon.classList.add('fill-amber-500', 'text-amber-500');
+                elements.flagText.textContent = "Flagged for Review";
+                elements.flagText.className = "text-xs font-semibold text-amber-500";
+            } else {
+                elements.flagIcon.classList.add('fill-none');
+                elements.flagIcon.classList.remove('fill-amber-500', 'text-amber-500');
+                elements.flagText.textContent = "Flag for Review";
+                elements.flagText.className = "text-xs font-semibold text-slate-400 hover:text-amber-500";
+            }
+
+            // Explanations logic
+            if (state.examSubmitted) {
+                elements.explanationPanel.classList.remove('hidden');
+                elements.explanationText.textContent = currentQ.explanation;
+            } else {
+                elements.explanationPanel.classList.add('hidden');
+            }
+
+            // Prev / Next button state
+            elements.prevBtn.disabled = state.currentIdx === 0;
+            elements.prevBtn.className = state.currentIdx === 0 
+                ? "flex items-center space-x-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-300 dark:text-slate-700 cursor-not-allowed text-sm"
+                : "flex items-center space-x-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-300 transition-all text-sm";
+
+            // If last item and not submitted, change text to "Submit" or keep "Next"
+            if (state.currentIdx === state.questions.length - 1) {
+                elements.nextBtn.innerHTML = `<span>Finish Review</span>`;
+            } else {
+                elements.nextBtn.innerHTML = `<span>Next</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>`;
+            }
+
+            // Math Formulations re-rendering
+            renderMath();
+        }
+
+        // Standardized Table Generator for Visual Aid
+        function createTableHTML(dataMatrix) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "overflow-x-auto bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 p-3 rounded-xl max-w-full my-4";
+            const table = document.createElement('table');
+            table.className = "min-w-full text-center text-xs border-collapse font-semibold tracking-wide text-slate-600 dark:text-slate-300";
+            
+            dataMatrix.forEach((rowArray, rowIndex) => {
+                const tr = document.createElement('tr');
+                if (rowIndex === 0) tr.className = "bg-slate-100 dark:bg-slate-850/80 text-slate-800 dark:text-slate-200";
+                
+                rowArray.forEach((cellText) => {
+                    const cell = rowIndex === 0 ? document.createElement('th') : document.createElement('td');
+                    cell.className = "border border-slate-200 dark:border-slate-850 px-3 py-2";
+                    cell.textContent = cellText;
+                    tr.appendChild(cell);
+                });
+                table.appendChild(tr);
+            });
+            wrapper.appendChild(table);
+            return wrapper;
+        }
+
+        // LaTeX Rendering helper safely handled
+        function renderMath() {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ],
+                    throwOnError : false
+                });
+            }
+        }
+
+        // Selection Action handler
+        function selectOption(optIndex) {
+            state.answers[state.currentIdx] = optIndex;
+            renderQuestion();
+            renderGrid();
+            updateStats();
+        }
+
+        // Question Navigator Grid Builder
+        function renderGrid() {
+            elements.matrixGrid.innerHTML = '';
+            
+            state.questions.forEach((q, idx) => {
+                const ans = state.answers[idx];
+                const flg = state.flagged[idx];
+                const active = state.currentIdx === idx;
+
+                const isFilteredOut = 
+                    (state.filter === 'unanswered' && ans !== null) ||
+                    (state.filter === 'flagged' && !flg);
+
+                if (isFilteredOut) return;
+
+                const button = document.createElement('button');
+                button.className = `w-full aspect-square text-xs font-bold rounded-lg flex items-center justify-center transition-all border relative ${
+                    active 
+                        ? 'ring-2 ring-primary-500 ring-offset-2 dark:ring-offset-slate-900 border-primary-500' 
+                        : ''
+                }`;
+
+                // Set color schemes based on exam states
+                if (state.examSubmitted) {
+                    const isCorrect = ans === q.correctIndex;
+                    if (ans === null) {
+                        button.className += " bg-slate-100 border-slate-200 text-slate-400 dark:bg-slate-900 dark:border-slate-850"; // unanswered
+                    } else if (isCorrect) {
+                        button.className += " bg-emerald-500 border-emerald-600 text-white shadow-sm shadow-emerald-500/10";
+                    } else {
+                        button.className += " bg-red-500 border-red-600 text-white shadow-sm shadow-red-500/10";
+                    }
+                } else {
+                    if (ans !== null) {
+                        button.className += " bg-primary-500 border-primary-600 text-white";
+                    } else {
+                        button.className += " bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800";
+                    }
+                }
+
+                // Red corner tab indicating flagged
+                if (flg) {
+                    const badge = document.createElement('span');
+                    badge.className = "absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-500 border border-white dark:border-slate-800 rounded-full";
+                    button.appendChild(badge);
+                }
+
+                button.appendChild(document.createTextNode(idx + 1));
+                button.onclick = () => {
+                    state.currentIdx = idx;
+                    renderQuestion();
+                    renderGrid();
+                };
+
+                elements.matrixGrid.appendChild(button);
+            });
+        }
+
+        // State Tracking Analytics
+        function updateStats() {
+            const total = state.questions.length;
+            const completed = state.answers.filter(ans => ans !== null).length;
+            const remaining = total - completed;
+            const flagged = state.flagged.filter(f => f).length;
+            const percentage = Math.round((completed / total) * 100);
+
+            elements.statCompleted.textContent = completed;
+            elements.statRemaining.textContent = remaining;
+            elements.statFlagged.textContent = flagged;
+            elements.progressBar.style.width = `${percentage}%`;
+            elements.headerStats.textContent = `${percentage}% Completed (${completed}/${total})`;
+        }
+
+        // Tab Filter Action
+        function filterQuestions(filterType) {
+            state.filter = filterType;
+            
+            // UI tabs highlight active adjustments
+            ['all', 'unanswered', 'flagged'].forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (t === filterType) {
+                    el.className = "px-3 py-1.5 rounded-md bg-white dark:bg-slate-800 shadow-sm text-primary-600 dark:text-primary-400";
+                } else {
+                    el.className = "px-3 py-1.5 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900";
+                }
+            });
+
+            renderGrid();
+        }
+
+        // Flagging Action logic
+        elements.flagBtn.onclick = () => {
+            state.flagged[state.currentIdx] = !state.flagged[state.currentIdx];
+            renderQuestion();
+            renderGrid();
+            updateStats();
+        };
+
+        // Prev & Next navigation actions
+        elements.prevBtn.onclick = () => {
+            if (state.currentIdx > 0) {
+                state.currentIdx--;
+                renderQuestion();
+                renderGrid();
+            }
+        };
+
+        elements.nextBtn.onclick = () => {
+            if (state.currentIdx < state.questions.length - 1) {
+                state.currentIdx++;
+                renderQuestion();
+                renderGrid();
+            } else {
+                // If on final item, trigger custom prompt for submission
+                if (!state.examSubmitted) {
+                    elements.submitBtn.click();
+                } else {
+                    showCustomAlert("Review Phase Complete", "You have finished reviewing all 100 questions. You can close this screen or reset the platform anytime.", true);
+                }
+            }
+        };
+
+        // Interactive Timer Countdown Loop
+        function startTimer() {
+            clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                if (state.timeRemaining > 0 && !state.examSubmitted) {
+                    state.timeRemaining--;
+                    const minutes = Math.floor(state.timeRemaining / 60);
+                    const seconds = state.timeRemaining % 60;
+                    elements.timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                } else if (state.timeRemaining <= 0 && !state.examSubmitted) {
+                    clearInterval(state.timerInterval);
+                    finalizeExam(true); // force submit on timeout
+                }
+            }, 1000);
+        }
+
+        // Finalize / Submit calculations
+        elements.submitBtn.onclick = () => {
+            if (state.examSubmitted) {
+                showCustomAlert("Already Submitted", "This exam has already been finalized and reviewed. To try again, please click 'Reset Exam Board'.", true);
+                return;
+            }
+
+            const answeredCount = state.answers.filter(ans => ans !== null).length;
+            if (answeredCount < 100) {
+                showCustomAlert(
+                    "Uncompleted Questions Exist", 
+                    `You have answered only ${answeredCount} out of 100 questions. Are you sure you want to finalize your submission?`,
+                    false,
+                    () => finalizeExam(false)
+                );
+            } else {
+                showCustomAlert(
+                    "Submit Exam?", 
+                    "Are you sure you want to finalize your answers and calculate your final grade score?",
+                    false,
+                    () => finalizeExam(false)
+                );
+            }
+        };
+
+        function finalizeExam(didTimeout = false) {
+            state.examSubmitted = true;
+            clearInterval(state.timerInterval);
+
+            // Grade calculations
+            let correctCount = 0;
+            state.questions.forEach((q, idx) => {
+                if (state.answers[idx] === q.correctIndex) {
+                    correctCount++;
+                }
+            });
+
+            const percentage = Math.round((correctCount / state.questions.length) * 100);
+            
+            // Format time spent
+            const totalSecondsSpent = (120 * 60) - state.timeRemaining;
+            const minsSpent = Math.floor(totalSecondsSpent / 60);
+            const secsSpent = totalSecondsSpent % 60;
+            const timeSpentStr = `${minsSpent}m ${secsSpent < 10 ? '0' : ''}${secsSpent}s`;
+
+            // Performance ranking criteria (inspired by Mankiw grading scales)
+            let performanceStr = "Needs Intensive Study";
+            if (percentage >= 95) performanceStr = "Summa Cum Laude";
+            else if (percentage >= 90) performanceStr = "Magna Cum Laude";
+            else if (percentage >= 80) performanceStr = "Superior Mastery";
+            else if (percentage >= 70) performanceStr = "Competent Mastery";
+            else if (percentage >= 50) performanceStr = "Passing / Marginal";
+
+            // Update Score Dashboard
+            elements.modalScorePct.textContent = `${percentage}%`;
+            elements.modalScoreRaw.textContent = `Raw Score: ${correctCount} out of 100`;
+            elements.modalTimeSpent.textContent = timeSpentStr;
+            elements.modalPerfRank.textContent = performanceStr;
+
+            // Trigger Modal Pop Up
+            elements.scoreModal.classList.remove('hidden');
+
+            // Render detailed layout updates
+            renderQuestion();
+            renderGrid();
+            updateStats();
+        }
+
+        // Close details of final scoreboard
+        elements.modalCloseBtn.onclick = () => {
+            elements.scoreModal.classList.add('hidden');
+        };
+
+        elements.modalReviewBtn.onclick = () => {
+            elements.scoreModal.classList.add('hidden');
+            state.currentIdx = 0; // jump back to first
+            renderQuestion();
+            renderGrid();
+        };
+
+        // Reset Board System
+        elements.resetBtn.onclick = () => {
+            showCustomAlert(
+                "Reset Exam Board?", 
+                "This action will completely clear all current answers, flags, performance data, and reset the 120-minute countdown timer. Are you sure you want to proceed?",
+                false,
+                () => {
+                    state.answers = Array(100).fill(null);
+                    state.flagged = Array(100).fill(false);
+                    state.examSubmitted = false;
+                    state.currentIdx = 0;
+                    state.timeRemaining = 120 * 60;
+                    state.filter = 'all';
+                    
+                    filterQuestions('all');
+                    startTimer();
+                    renderQuestion();
+                    renderGrid();
+                    updateStats();
+                }
+            );
+        };
+
+        // Keyboard navigation mappings (arrow navigation for convenience)
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowLeft" && state.currentIdx > 0) {
+                elements.prevBtn.click();
+            } else if (e.key === "ArrowRight" && state.currentIdx < state.questions.length - 1) {
+                elements.nextBtn.click();
+            }
+        });
+
+        // Initialize exam elements onload
+        window.onload = function() {
+            startTimer();
+            renderQuestion();
+            renderGrid();
+            updateStats();
+        }
+    </script>
+</body>
+</html>
